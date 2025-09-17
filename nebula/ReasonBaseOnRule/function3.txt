@@ -1,0 +1,36 @@
+import pandas as pd
+
+def get_NgqlBaseRuleC(row, head_id, tail_id):
+    """
+        对应 Excel 里  c 规则, 表示开始实体 和 结束实体同时与第三个实体存在相同关系，则满足当前规则
+    """
+
+    edges_tpye = row['边类型'].split(',')
+
+    ngql1 = f"""MATCH p=(a:{row['开始实体Tag']})"""
+
+    middle_vertex = f"""(m:{row['中间实体Tag']})"""
+
+    ngqlCondation = f"""(b:{row['结束实体Tag']})
+            WHERE id(a) == "{head_id}" AND id(b) == "{tail_id}" """
+
+    if len(edges_tpye) == 1:
+        ngql2 = f"""-[:{row['边类型']}*{row['深度']}]-"""
+    else:
+        ngql2 = f"""-[*{row['深度']}]-"""
+        ngqlCondation += ' AND ' + f"ALL(t in relationships(p) WHERE t in {edges_tpye}) "
+
+
+
+    if pd.notna(row['属性过滤']):
+        ngqlCondation += ' AND ' + "ALL(n IN nodes(p)[1..-1] WHERE n." + row['属性过滤'] + ') '
+
+    ngqlReturn = f"""RETURN true AS inferred, count(*) AS total, {row['置信度']} AS score"""
+
+    if row['方向'] == 'forward' or pd.isna(row['方向']) or row['方向'] == '':
+        ngql = ngql1 + ngql2 + '>' + middle_vertex + '<' + ngql2 + ngqlCondation + ngqlReturn
+    elif row['方向'] == 'reverse':
+        ngql = ngql1 + ngql2 + '<' + middle_vertex + '>' + ngql2 + ngqlCondation + ngqlReturn
+    else:
+        ngql = ngql1 + ngql2 + middle_vertex + ngql2 + ngqlCondation + ngqlReturn
+    return ngql
