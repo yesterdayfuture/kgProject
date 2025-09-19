@@ -1,7 +1,6 @@
 '''
 从文件中获取 自定义规则，执行规则
-pip install openpyxl
-pip install openpyxl
+pip install openpyxl ✅
 
 '''
 import os

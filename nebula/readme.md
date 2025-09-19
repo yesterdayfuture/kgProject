@@ -12,6 +12,8 @@
 | kgProject/nebula/ChangeDataDim    |-----| 存放 数据维度变换 的任务代码内容                      |
 | kgProject/nebula/UseOllama        |-----| 使用ollama部署的大模型进行关系推理                   |
 | kgProject/nebula/main.py          |-----| nebula 项目的主启动文件，启动一个fastapi项目，目前包含四个接口 |
+| kgProject/nebula/AnalyzeOnAllPath.py          |-----| 基于两个实体之间的所有路径进行分析，并生成假设                |
+| kgProject/nebula/SimilarReasonAnalyze.py         |-----| 分析两个实体是否相似，并给出原因                       |
 
 
 

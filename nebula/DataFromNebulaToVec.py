@@ -1,8 +1,8 @@
 '''
 从 nebula 数据库中读取数据，放入向量库
-pip install llama-index-llms-ollama llama-index-embeddings-huggingface llama-index
-pip install chromadb
-pip install llama-index-vector-stores-chroma
+pip install llama-index-llms-ollama llama-index-embeddings-huggingface llama-index ✅
+pip install chromadb ✅
+pip install llama-index-vector-stores-chroma ✅
 '''
 from UtilsConn import *
 from llama_index.core import Document

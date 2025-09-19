@@ -3,8 +3,8 @@
 调用 ollama 模型，输出指定 json 格式数据
 输入 为 两个点之间的路径 和 当前图谱中的所有关系 relations
 输出 为 两个点最直接的关系可能是什么（关系类型为 relations 中的一个或多个）
-pip install langchain ollama
-pip install langchain-ollama langchain_community
+pip install langchain ollama ✅
+pip install langchain-ollama langchain_community ✅
 '''
 
 import os

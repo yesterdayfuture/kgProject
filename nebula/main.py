@@ -1,8 +1,15 @@
 '''
 当前nebula 项目 基于
-python = 3.10
-
-
+python = 3.10 ✅
+nebula3-python = 3.8.3 ✅
+ollama  =  0.5.3 ✅
+llama-index-embeddings-huggingface = 0.6.1 ✅
+langchain    =   0.3.27 ✅
+langchain-community  =   0.3.29 ✅
+langchain-core  =  0.3.76 ✅
+langchain-ollama  =  0.3.8 ✅
+llama-index  = 0.14.0 ✅
+fastapi uvicorn ✅
 '''
 
 from fastapi import FastAPI

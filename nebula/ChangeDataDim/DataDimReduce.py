@@ -1,7 +1,7 @@
 
 '''
 
-pip install umap-learn matplotlib scikit-learn
+pip install umap-learn matplotlib scikit-learn ✅
 '''
 
 
